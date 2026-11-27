@@ -1,7 +1,7 @@
 "use client";
 import HomepageText, { useHomepageText } from "@/components/HomepageText";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import {
   CheckCircle2,
   Info,
@@ -35,7 +35,22 @@ export default function InteractiveSandbox({ product = "email" }) {
     isServer ? () => createInitialServerState(Date.now()) : isWeb ? createInitialWebState : createInitialEmailState,
   );
   const [expanded, setExpanded] = useState(false);
+  const browserFrame = useRef(null);
   const viewport = useRef(null);
+
+  useLayoutEffect(() => {
+    const frame = browserFrame.current;
+    if (!frame) return;
+    const fitBrowser = () => frame.style.setProperty("--sandbox-scale", String(frame.clientWidth / 1384));
+    fitBrowser();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", fitBrowser);
+      return () => window.removeEventListener("resize", fitBrowser);
+    }
+    const observer = new ResizeObserver(fitBrowser);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!state.toast) return;
@@ -83,6 +98,7 @@ export default function InteractiveSandbox({ product = "email" }) {
       )}
 
       {/* Interactive Application Container */}
+      <div className="sb-browser-frame" ref={browserFrame}>
       <div className="sb-browser">
         {/* Sleek App Strip Header */}
         <div className="sb-toolbar-strip">
@@ -130,7 +146,7 @@ export default function InteractiveSandbox({ product = "email" }) {
           </div>
         </div>
 
-        {/* Fixed desktop canvas; the browser frame scrolls horizontally on narrow screens. */}
+        {/* Fixed desktop canvas scaled to the frame; its lower content scrolls vertically. */}
         <div className="sb-viewport" ref={viewport}>
           <div
             className="sb-scaled-space"
@@ -198,6 +214,7 @@ export default function InteractiveSandbox({ product = "email" }) {
             </button>
           </div>
         )}
+      </div>
       </div>
     </section>
   );

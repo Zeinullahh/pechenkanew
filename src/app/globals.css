@@ -631,6 +631,25 @@ body.not-found-page .default-content-wrapper {
 }
 
 /* Product comparison tables: Silence AI is highlighted as the included all-in-one option. */
+@media (max-width: 639px) {
+  .pricing-table-scroll table {
+    width: var(--comparison-mobile-width);
+    min-width: 0;
+  }
+
+  .pricing-table-scroll tr > th:first-child {
+    width: min(44vw, 190px);
+    min-width: 0;
+    max-width: min(44vw, 190px);
+    overflow-wrap: anywhere;
+  }
+
+  .pricing-table-scroll thead th:not(:first-child) {
+    width: 150px;
+    min-width: 150px;
+  }
+}
+
 [aria-label="Penetration testing competitor comparison. Scroll horizontally to view all vendors."] tbody td:first-of-type {
   background: rgba(16, 185, 129, 0.16);
   color: rgb(209, 250, 229);

@@ -1,0 +1,58 @@
+======================================
+DNS INVESTIGATION: kazakhmys.kz
+Date: Fri, Nov 27, 2026  2:35:36 PM
+======================================
+
+========== MX RECORDS ==========
+bash: dig: command not found
+
+========== SPF RECORDS ==========
+bash: dig: command not found
+
+========== ALL TXT RECORDS ==========
+bash: dig: command not found
+
+========== DMARC RECORDS ==========
+bash: dig: command not found
+
+========== NAMESERVERS ==========
+bash: dig: command not found
+
+========== MX SERVER IP ADDRESSES ==========
+bash: dig: command not found
+
+========== COMMON DKIM SELECTORS ==========
+
+SELECTOR: selector1
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: selector2
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: google
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: default
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: mail
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: k1
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: s1
+bash: dig: command not found
+bash: dig: command not found
+
+SELECTOR: dkim
+bash: dig: command not found
+bash: dig: command not found
+
+========== END OF REPORT ==========

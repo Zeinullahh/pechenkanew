@@ -2,7 +2,7 @@
 import HomepageText, { useHomepageText } from "@/components/HomepageText";
 
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { convertPrice, formatPrice } from "@/lib/currency";
@@ -13,10 +13,17 @@ import GlassSurface from "@/components/GlassSurface";
 import EmailWorkspaceStoreLinks from "./EmailWorkspaceStoreLinks";
 import DeferredContent from "./DeferredContent";
 
-const InteractiveSandbox = dynamic(() => import("@/components/sandbox/InteractiveSandbox"), { ssr: false });
+const DemoLoading = () => (
+  <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#01091c] text-center text-sm font-medium text-white/75" role="status">
+    <span className="h-8 w-8 animate-spin rounded-full border-2 border-blue-300/25 border-t-blue-300" aria-hidden="true" />
+    <HomepageText fallback="Live Demo is loading" />
+  </div>
+);
+
+const InteractiveSandbox = dynamic(() => import("@/components/sandbox/InteractiveSandbox"), { ssr: false, loading: DemoLoading });
 const PentestEmbed = dynamic(
   () => import("../../window_in_window/src/embed/pentest/PentestEmbed").then((module) => module.PentestEmbed),
-  { ssr: false }
+  { ssr: false, loading: DemoLoading }
 );
 const CybersecurityLamp = dynamic(
   () => import("./CybersecurityLamp").then((module) => module.CybersecurityLamp),
@@ -437,7 +444,10 @@ const ProductComparison = ({ productType }) => {
           role="region"
           aria-label={`${localize(comparison.title)}. ${localize("Scroll horizontally to view all providers.")}`}
         >
-          <table className="w-full min-w-[980px] lg:min-w-[1100px] table-fixed border-collapse text-left text-[11px] sm:text-sm">
+          <table
+            className="w-full min-w-[980px] lg:min-w-[1100px] table-fixed border-collapse text-left text-[11px] sm:text-sm"
+            style={{ "--comparison-mobile-width": `calc(min(44vw, 190px) + ${(comparison.columns.length - 1) * 150}px)` }}
+          >
             <thead className="text-slate-200">
               <tr>
                 {comparison.columns.map((column, index) => (
@@ -850,11 +860,28 @@ const WebSecurityPricing = ({
 const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) => {
   const { t } = useLanguage();
   const [isVideoOpen, setIsVideoOpen] = useState(false);
-  const [isSandboxOpen, setIsSandboxOpen] = useState(false);
+  const [isDemoReady, setIsDemoReady] = useState(false);
+  const pricingSectionRef = useRef(null);
   const [billing, setBilling] = useState("yearly"); // "yearly" or "monthly"
   const [productType, setProductType] = useState("email");
   const [hoveredProductType, setHoveredProductType] = useState(null);
   const highlightedProductType = hoveredProductType ?? productType;
+
+  useEffect(() => {
+    const section = pricingSectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      setIsDemoReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsDemoReady(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.emailPricingReady = "true";
@@ -939,7 +966,7 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
 
 
   return (
-    <section className="pricing-glass-stage pricing-glass-stage--viewport w-screen pt-12 sm:pt-16 relative px-4 sm:px-6 lg:px-8">
+    <section ref={pricingSectionRef} className="pricing-glass-stage pricing-glass-stage--viewport w-screen pt-12 sm:pt-16 relative px-4 sm:px-6 lg:px-8">
       <div className="container relative z-[1] mx-auto max-w-7xl">
         <div className="mx-auto mb-12 w-full max-w-5xl sm:mb-16">
           <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-3xl">
@@ -1107,20 +1134,15 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
           </DeferredContent>
         )}
 
-        {productType === "pentester" && <DeferredContent minHeight={650}><PentestEmbed height="min(76vh, 700px)" /></DeferredContent>}
+        {productType === "pentester" && (
+          <div className="relative left-1/2 mt-10 aspect-video w-screen -translate-x-1/2 overflow-hidden rounded-2xl sm:left-auto sm:w-full sm:translate-x-0">
+            {isDemoReady ? <PentestEmbed height="100%" /> : <DemoLoading />}
+          </div>
+        )}
 
         {(productType === "email" || productType === "web" || productType === "server") && (
-          <div className="mt-10 text-center">
-            {!isSandboxOpen && (
-              <button
-                type="button"
-                onClick={() => setIsSandboxOpen(true)}
-                className="rounded-full border border-blue-300/40 bg-blue-400/10 px-6 py-3 font-semibold text-blue-100 transition-colors hover:bg-blue-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-              >
-                <HomepageText fallback="Open interactive demo" />
-              </button>
-            )}
-            {isSandboxOpen && <InteractiveSandbox key={productType} product={productType} />}
+          <div className="relative left-1/2 mt-10 w-screen -translate-x-1/2 text-center sm:left-auto sm:w-full sm:translate-x-0">
+            {isDemoReady ? <InteractiveSandbox key={productType} product={productType} /> : <DemoLoading />}
           </div>
         )}
         {productType === "email" && (
@@ -1380,7 +1402,10 @@ const ServerSecurityComparison = () => {
     </div>
     <GlassSurface width="100%" height="auto" borderRadius={24} backgroundOpacity={0.08} saturation={1.55} blur={14} displace={0.35} className="pricing-comparison-surface overflow-hidden rounded-3xl">
       <div className="pricing-table-scroll w-full overflow-x-auto" tabIndex="0" role="region" aria-label={localize("Server security competitor comparison. Scroll horizontally to view all vendors.")}>
-        <table className="server-security-comparison-table w-full min-w-[980px] table-fixed border-collapse text-left text-[11px] sm:text-xs">
+        <table
+          className="server-security-comparison-table w-full min-w-[980px] table-fixed border-collapse text-left text-[11px] sm:text-xs"
+          style={{ "--comparison-mobile-width": `calc(min(44vw, 190px) + ${SERVER_SECURITY_COLUMNS.length * 150}px)` }}
+        >
         <thead>
           <tr className="border-b border-emerald-100/10 text-white/55">
             <th scope="col" className="sticky left-0 z-20 w-[240px] min-w-[220px] bg-slate-950/95 px-3 py-5 text-left font-semibold text-white/80 sm:px-5"><HomepageText fallback="Features" /></th>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SiInstagram, SiLinkedin, SiTelegram, SiWhatsapp } from "react-icons/si";
 import styles from "./page.module.css";
 
@@ -39,7 +40,9 @@ export default function ZeinContactsPage() {
     <main className={styles.page}>
       <div className={styles.shell}>
         <header className={styles.header}>
-          <span className={styles.brand}>SILENCE</span>
+          <a className={styles.brand} href="/" aria-label="Visit Silence home page">
+            <Image src="/logo.svg" alt="Silence logo" width={120} height={44} priority />
+          </a>
           <a className={styles.websiteButton} href="/">
             Visit website
           </a>

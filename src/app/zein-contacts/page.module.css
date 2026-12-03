@@ -19,9 +19,17 @@
 }
 
 .brand {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.23em;
+  display: inline-flex;
+  width: clamp(80px, 24vw, 120px);
+  min-height: 44px;
+  align-items: center;
+  flex: none;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .websiteButton {
@@ -180,14 +188,13 @@
   text-underline-offset: 4px;
 }
 
-:is(.websiteButton, .contactCard, .phoneLine a, .videoLink):focus-visible {
+:is(.brand, .websiteButton, .contactCard, .phoneLine a, .videoLink):focus-visible {
   outline: 2px solid #93c5fd;
   outline-offset: 4px;
 }
 
 @media (max-width: 480px) {
   .page { padding: 22px 18px 50px; }
-  .brand { font-size: 14px; }
   .websiteButton { min-height: 42px; padding: 0 16px; font-size: 14px; }
   .content { margin-top: 100px; }
   .videoSection { margin-top: 34px; }

@@ -72,10 +72,46 @@
   line-height: 1.55;
 }
 
+.videoSection {
+  margin-top: 42px;
+}
+
+.videoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.videoFrame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videoLink {
+  display: block;
+  margin-top: 12px;
+  color: #adb5c3;
+  font-size: 15px;
+  text-align: center;
+  text-underline-offset: 4px;
+}
+
+.videoLink:hover {
+  color: #fff;
+}
+
 .contactList {
   display: grid;
   gap: 12px;
-  margin-top: 42px;
+  margin-top: 36px;
 }
 
 .contactCard {
@@ -144,7 +180,7 @@
   text-underline-offset: 4px;
 }
 
-:is(.websiteButton, .contactCard, .phoneLine a):focus-visible {
+:is(.websiteButton, .contactCard, .phoneLine a, .videoLink):focus-visible {
   outline: 2px solid #93c5fd;
   outline-offset: 4px;
 }
@@ -154,7 +190,8 @@
   .brand { font-size: 14px; }
   .websiteButton { min-height: 42px; padding: 0 16px; font-size: 14px; }
   .content { margin-top: 100px; }
-  .contactList { margin-top: 34px; }
+  .videoSection { margin-top: 34px; }
+  .contactList { margin-top: 30px; }
   .contactCard { gap: 14px; padding: 14px 16px; }
 }
 

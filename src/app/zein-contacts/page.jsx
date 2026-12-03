@@ -1,4 +1,3 @@
-import { FiPlay } from "react-icons/fi";
 import { SiInstagram, SiLinkedin, SiTelegram, SiWhatsapp } from "react-icons/si";
 import styles from "./page.module.css";
 
@@ -33,12 +32,6 @@ const contacts = [
     href: "https://www.instagram.com/zeinullahiman/",
     Icon: SiInstagram,
   },
-  {
-    label: "Video",
-    detail: "Watch the video",
-    href: "https://go.silenceai.net/MPB3Sk",
-    Icon: FiPlay,
-  },
 ];
 
 export default function ZeinContactsPage() {
@@ -56,6 +49,29 @@ export default function ZeinContactsPage() {
           <p className={styles.eyebrow}>LET&apos;S CONNECT</p>
           <h1 id="contacts-title">Zeinullah Iman</h1>
           <p className={styles.intro}>Get in touch or follow along through the channels below.</p>
+
+          <div className={styles.videoSection}>
+            <div className={styles.videoFrame}>
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/KE7Dt7tsJgk"
+                title="Silence AI presentation video"
+                width="560"
+                height="315"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            <a
+              className={styles.videoLink}
+              href="https://go.silenceai.net/MPB3Sk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch video in a new tab
+            </a>
+          </div>
 
           <div className={styles.contactList}>
             {contacts.map(({ label, detail, href, Icon }) => (

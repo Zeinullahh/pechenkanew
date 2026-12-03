@@ -859,7 +859,6 @@ const WebSecurityPricing = ({
 
 const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) => {
   const { t } = useLanguage();
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isDemoReady, setIsDemoReady] = useState(false);
   const pricingSectionRef = useRef(null);
   const [billing, setBilling] = useState("yearly"); // "yearly" or "monthly"
@@ -970,26 +969,15 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
       <div className="container relative z-[1] mx-auto max-w-7xl">
         <div className="mx-auto mb-12 w-full max-w-5xl sm:mb-16">
           <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-3xl">
-            {isVideoOpen ? (
-              <iframe
-                className="h-full w-full"
-                src="https://www.youtube-nocookie.com/embed/KE7Dt7tsJgk?autoplay=1"
-                title="Silence AI presentation video"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setIsVideoOpen(true)}
-                className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_center,#172143,#050505_70%)] text-white"
-                aria-label="Play Silence AI presentation video"
-              >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-2xl text-black shadow-lg" aria-hidden="true">▶</span>
-              </button>
-            )}
+            <iframe
+              className="h-full w-full"
+              src="https://www.youtube-nocookie.com/embed/KE7Dt7tsJgk"
+              title="Silence AI presentation video"
+              loading="eager"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
           <a
             href="https://youtu.be/KE7Dt7tsJgk"

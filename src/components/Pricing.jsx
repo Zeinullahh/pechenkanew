@@ -968,11 +968,13 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
     <section ref={pricingSectionRef} className="pricing-glass-stage pricing-glass-stage--viewport w-screen pt-12 sm:pt-16 relative px-4 sm:px-6 lg:px-8">
       <div className="container relative z-[1] mx-auto max-w-7xl">
         <div className="mx-auto mb-12 w-full max-w-5xl sm:mb-16">
-          <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-3xl">
+          <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-3xl">
             <iframe
-              className="h-full w-full"
+              className="absolute inset-0 block h-full w-full"
               src="https://www.youtube-nocookie.com/embed/KE7Dt7tsJgk"
               title="Silence AI presentation video"
+              width="560"
+              height="315"
               loading="eager"
               referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

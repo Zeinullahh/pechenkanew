@@ -1,0 +1,86 @@
+import { FiPlay } from "react-icons/fi";
+import { SiInstagram, SiLinkedin, SiTelegram, SiWhatsapp } from "react-icons/si";
+import styles from "./page.module.css";
+
+export const metadata = {
+  title: "Zeinullah Iman | Contacts",
+  description: "Connect with Zeinullah Iman on Telegram, WhatsApp, LinkedIn, or Instagram, and watch his video.",
+  alternates: { canonical: "/zein-contacts/" },
+};
+
+const contacts = [
+  {
+    label: "Telegram",
+    detail: "@zeinullahiman",
+    href: "https://t.me/zeinullahiman",
+    Icon: SiTelegram,
+  },
+  {
+    label: "WhatsApp",
+    detail: "+971 55 840 2910",
+    href: "https://wa.me/971558402910",
+    Icon: SiWhatsapp,
+  },
+  {
+    label: "LinkedIn",
+    detail: "zeinullahiman",
+    href: "https://www.linkedin.com/in/zeinullahiman/",
+    Icon: SiLinkedin,
+  },
+  {
+    label: "Instagram",
+    detail: "@zeinullahiman",
+    href: "https://www.instagram.com/zeinullahiman/",
+    Icon: SiInstagram,
+  },
+  {
+    label: "Video",
+    detail: "Watch the video",
+    href: "https://go.silenceai.net/MPB3Sk",
+    Icon: FiPlay,
+  },
+];
+
+export default function ZeinContactsPage() {
+  return (
+    <main className={styles.page}>
+      <div className={styles.shell}>
+        <header className={styles.header}>
+          <span className={styles.brand}>SILENCE</span>
+          <a className={styles.websiteButton} href="/">
+            Visit website
+          </a>
+        </header>
+
+        <section className={styles.content} aria-labelledby="contacts-title">
+          <p className={styles.eyebrow}>LET&apos;S CONNECT</p>
+          <h1 id="contacts-title">Zeinullah Iman</h1>
+          <p className={styles.intro}>Get in touch or follow along through the channels below.</p>
+
+          <div className={styles.contactList}>
+            {contacts.map(({ label, detail, href, Icon }) => (
+              <a
+                className={styles.contactCard}
+                href={href}
+                key={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label}: ${detail}`}
+              >
+                <span className={styles.icon} aria-hidden="true"><Icon /></span>
+                <span className={styles.contactText}>
+                  <span className={styles.contactLabel}>{label}</span>
+                  <span className={styles.contactDetail}>{detail}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p className={styles.phoneLine}>
+            Prefer a call? <a href="tel:+971558402910">+971 55 840 2910</a>
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,164 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px 24px 64px;
+  color: #fff;
+  background: radial-gradient(circle at 50% 38%, rgba(38, 83, 162, 0.18), transparent 42%), #000;
+}
+
+.shell {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.23em;
+}
+
+.websiteButton {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 21px;
+  border: 1px solid rgba(255, 255, 255, 0.33);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.websiteButton:hover,
+.websiteButton:focus-visible {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.content {
+  width: min(100%, 620px);
+  margin: clamp(88px, 13vh, 150px) auto 0;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: #60a5fa;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.content h1 {
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.intro {
+  margin-top: 20px;
+  color: #b8bec9;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.contactList {
+  display: grid;
+  gap: 12px;
+  margin-top: 42px;
+}
+
+.contactCard {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 21px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #fff;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.contactCard:hover,
+.contactCard:focus-visible {
+  border-color: rgba(96, 165, 250, 0.72);
+  background: rgba(59, 130, 246, 0.13);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+  font-size: 22px;
+}
+
+.contactText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contactLabel {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.contactDetail {
+  overflow: hidden;
+  color: #adb5c3;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phoneLine {
+  margin-top: 28px;
+  color: #aeb7c7;
+  font-size: 16px;
+  text-align: center;
+}
+
+.phoneLine a {
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+:is(.websiteButton, .contactCard, .phoneLine a):focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .page { padding: 22px 18px 50px; }
+  .brand { font-size: 14px; }
+  .websiteButton { min-height: 42px; padding: 0 16px; font-size: 14px; }
+  .content { margin-top: 100px; }
+  .contactList { margin-top: 34px; }
+  .contactCard { gap: 14px; padding: 14px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .websiteButton, .contactCard { transition: none; }
+  .contactCard:hover, .contactCard:focus-visible { transform: none; }
+}

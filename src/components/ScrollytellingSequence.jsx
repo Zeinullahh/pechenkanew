@@ -101,7 +101,7 @@ function StoryScene({
   );
 }
 
-function StoryCopy({ progress }) {
+function StoryCopy({ progress, showScrollCue }) {
   const { t } = useLanguage();
 
   return (
@@ -114,7 +114,7 @@ function StoryCopy({ progress }) {
         yOutput={[36, 0, -28]}
         scaleInput={[0, 0.05, 0.18]}
         scaleOutput={[0.99, 1, 1]}
-        className="items-end justify-center px-5 pb-[7svh] text-center sm:px-8 md:pb-[5vh]"
+        className="items-end justify-center px-5 pb-[12svh] text-center sm:px-8 md:pb-[10vh]"
       >
         <div className="max-w-5xl" style={sceneTextStyle}>
           <h1 className="text-[clamp(2.45rem,5.4vw,5.8rem)] font-medium uppercase leading-[0.88] tracking-[-0.045em] text-white">
@@ -188,15 +188,19 @@ function StoryCopy({ progress }) {
           </p>
         </div>
       </StoryScene>
+      {showScrollCue && <div className="story-scroll-cue">
+        <span>{t("home.story.scrollCue", "Scroll to explore")}</span>
+        <span className="story-scroll-hand" aria-hidden="true">👇</span>
+      </div>}
     </div>
   );
 }
 
-function ReducedMotionStory() {
+function ReducedMotionStory({ showScrollCue }) {
   const { t } = useLanguage();
 
   return (
-    <div className="flex h-screen h-[100svh] items-end justify-center px-5 pb-[8svh] text-center sm:px-8">
+    <div className="relative flex h-screen h-[100svh] items-end justify-center px-5 pb-[12svh] text-center sm:px-8">
       <div className="max-w-5xl" style={sceneTextStyle}>
         <h1 className="text-[clamp(2.45rem,5.4vw,5.8rem)] font-medium uppercase leading-[0.88] tracking-[-0.045em] text-white">
           <span className="block">{t("home.story.scene1.line1", "AI-Powered")}</span>
@@ -206,6 +210,10 @@ function ReducedMotionStory() {
           {t("home.story.scene1.support", "Autonomous protection. One command layer.")}
         </p>
       </div>
+      {showScrollCue && <div className="story-scroll-cue">
+        <span>{t("home.story.scrollCue", "Scroll to explore")}</span>
+        <span className="story-scroll-hand" aria-hidden="true">👇</span>
+      </div>}
     </div>
   );
 }
@@ -224,12 +232,22 @@ export default function ScrollytellingSequence({ children }) {
   const lastPrefetchFrameRef = useRef(-1);
   const lastCanvasSizeRef = useRef("");
   const [isReady, setIsReady] = useState(false);
+  const [showScrollCue, setShowScrollCue] = useState(true);
   const prefersReducedMotion = useReducedMotion();
   const { t } = useLanguage();
   const { scrollYProgress } = useScroll({
     target: storyRef,
     offset: ["start start", "end end"],
   });
+
+  useEffect(() => {
+    const hideCueAfterScrolling = () => {
+      if (window.scrollY > 24) setShowScrollCue(false);
+    };
+    hideCueAfterScrolling();
+    window.addEventListener("scroll", hideCueAfterScrolling, { passive: true });
+    return () => window.removeEventListener("scroll", hideCueAfterScrolling);
+  }, []);
 
   const trimFrameCache = useCallback((centerFrame) => {
     const variant = getFrameVariant();
@@ -529,7 +547,7 @@ export default function ScrollytellingSequence({ children }) {
 
       <div className="relative z-10 -mt-[100svh]">
         <div ref={storyRef} className={prefersReducedMotion ? "relative h-[100svh]" : "relative h-[215svh] md:h-[285vh]"}>
-          {prefersReducedMotion ? <ReducedMotionStory /> : <StoryCopy progress={scrollYProgress} />}
+          {prefersReducedMotion ? <ReducedMotionStory showScrollCue={showScrollCue} /> : <StoryCopy progress={scrollYProgress} showScrollCue={showScrollCue} />}
         </div>
         <div className="relative z-20 pb-12 sm:pb-16">
           {children}

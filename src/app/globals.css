@@ -492,6 +492,42 @@
   background: #000;
 }
 
+.story-scroll-cue {
+  position: fixed;
+  z-index: 30;
+  top: clamp(88px, 14svh, 150px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translateX(-50%);
+  color: white;
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.story-scroll-hand {
+  display: block;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  animation: story-scroll-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes story-scroll-bounce {
+  0%, 100% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(9px) rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-scroll-hand { animation: none; }
+}
+
 .hero-spotlight--pink {
   width: 360px;
   height: 360px;

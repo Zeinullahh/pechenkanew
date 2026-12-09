@@ -2,6 +2,7 @@
 import HomepageText, { useHomepageText } from "@/components/HomepageText";
 
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   CheckCircle2,
   Info,
@@ -50,7 +51,7 @@ export default function InteractiveSandbox({ product = "email" }) {
     const observer = new ResizeObserver(fitBrowser);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, []);
+  }, [expanded]);
 
   useEffect(() => {
     if (!state.toast) return;
@@ -60,18 +61,26 @@ export default function InteractiveSandbox({ product = "email" }) {
 
   useEffect(() => {
     if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e) => {
       if (e.key === "Escape" && !e.defaultPrevented && !viewport.current?.querySelector('[role="dialog"], [role="alertdialog"]')) setExpanded(false);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
   }, [expanded]);
 
   const mode = isServer ? state.server.view : isWeb ? "websoc" : state.mode;
 
-  return (
+  const sandbox = (
     <section
-      className={`silence-sandbox ${expanded ? "sb-expanded" : ""}`}
+      className={`silence-sandbox ${expanded ? "sb-expanded" : ""} ${!isWeb && !isServer ? "sb-has-switch" : ""}`}
       aria-label={isServer ? localize("Server Security Sandbox Demo") : isWeb ? localize("Web Security Sandbox Demo") : localize("Email System Sandbox Demo")}
       id={isServer ? "server-security-sandbox" : isWeb ? "web-security-sandbox" : "email-system-sandbox"}
     >
@@ -146,7 +155,7 @@ export default function InteractiveSandbox({ product = "email" }) {
           </div>
         </div>
 
-        {/* Fixed desktop canvas scaled to the frame; its lower content scrolls vertically. */}
+        {/* Fixed desktop canvas scaled to fit the complete demo in the frame. */}
         <div className="sb-viewport" ref={viewport}>
           <div
             className="sb-scaled-space"
@@ -218,4 +227,6 @@ export default function InteractiveSandbox({ product = "email" }) {
       </div>
     </section>
   );
+
+  return expanded ? createPortal(sandbox, document.body) : sandbox;
 }

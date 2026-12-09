@@ -1,10 +1,8 @@
 /* Product canvases keep their desktop reference coordinates at every screen width. */
 .silence-sandbox {
   position: relative;
-  left: 50%;
-  width: min(1386px, 100vw);
+  width: min(1384px, 100vw);
   max-width: none;
-  transform: translateX(-50%);
   margin: 64px auto 0;
   color: #f4f7ff;
   font-family: Arial, Helvetica, sans-serif;
@@ -152,7 +150,7 @@
 .silence-sandbox .sb-browser-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1384 / 1045;
   overflow: hidden;
   border-radius: 15px;
 }
@@ -161,7 +159,8 @@
   display: flex;
   flex-direction: column;
   width: 1384px;
-  height: 778.5px;
+  max-width: none;
+  height: 1045px;
   transform: scale(var(--sandbox-scale, 1));
   transform-origin: top left;
   border: 1px solid #8b5cf647;
@@ -276,7 +275,7 @@
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden;
   width: 1384px;
   max-width: none;
 }
@@ -329,19 +328,32 @@
 }
 .silence-sandbox.sb-expanded {
   position: fixed;
-  inset: 12px;
-  transform: none;
-  width: auto;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   margin: 0;
   z-index: 10000;
-  overflow: auto;
-  padding: 0;
+  overflow: hidden;
+  padding: 12px;
   background: #01091c;
-  border-radius: 15px;
-  box-shadow: 0 0 0 30px #000b;
+  border-radius: 0;
 }
 .silence-sandbox.sb-expanded .sb-introduction {
   display: none;
+}
+.silence-sandbox.sb-expanded .sb-product-switch {
+  flex: none;
+  margin-bottom: 12px;
+}
+.silence-sandbox.sb-expanded .sb-browser-frame {
+  flex: none;
+  width: min(100%, calc(132.44dvh - 32px));
+}
+.silence-sandbox.sb-expanded.sb-has-switch .sb-browser-frame {
+  width: min(100%, calc(132.44dvh - 108px));
 }
 .silence-sandbox .sb-toast {
   position: absolute;

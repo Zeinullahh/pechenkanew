@@ -863,6 +863,7 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
   const pricingSectionRef = useRef(null);
   const [billing, setBilling] = useState("yearly"); // "yearly" or "monthly"
   const [productType, setProductType] = useState("email");
+  const [isPentestInteractive, setIsPentestInteractive] = useState(false);
   const [hoveredProductType, setHoveredProductType] = useState(null);
   const highlightedProductType = hoveredProductType ?? productType;
 
@@ -1038,6 +1039,7 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
                   key={option.id}
                   onClick={() => {
                     setProductType(option.id);
+                    if (option.id !== "pentester") setIsPentestInteractive(false);
                     if (option.id !== productType) setIsSandboxOpen(false);
                     if (option.id === "pentester") trackPricingEvent("penetration_testing_pricing_selected");
                   }}
@@ -1125,9 +1127,21 @@ const Pricing = ({ currency, onCurrencyChange, onOpenModal, showLamp = true }) =
         )}
 
         {productType === "pentester" && (
-          <div className="relative left-1/2 mt-10 aspect-video w-screen -translate-x-1/2 overflow-hidden rounded-2xl sm:left-auto sm:w-full sm:translate-x-0">
-            {isDemoReady ? <PentestEmbed height="100%" /> : <DemoLoading />}
-          </div>
+          <>
+            <div className="mx-auto mt-10 aspect-[8/5] w-full scroll-mt-24 overflow-hidden rounded-2xl">
+              {isDemoReady ? <PentestEmbed height="100%" interactive={isPentestInteractive} /> : <DemoLoading />}
+            </div>
+            {isDemoReady && <button
+              type="button"
+              aria-pressed={isPentestInteractive}
+              onClick={() => setIsPentestInteractive((current) => !current)}
+              className="mx-auto mt-3 flex rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-xs font-semibold text-blue-100 sm:hidden"
+            >
+              {isPentestInteractive
+                ? t("pricing.aiSoc.pentester.resumeScrolling", "Resume page scrolling")
+                : t("pricing.aiSoc.pentester.interact", "Interact with demo")}
+            </button>}
+          </>
         )}
 
         {(productType === "email" || productType === "web" || productType === "server") && (

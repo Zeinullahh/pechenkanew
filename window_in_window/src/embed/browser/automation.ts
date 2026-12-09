@@ -296,6 +296,27 @@ function fire(win: FrameWindow, element: Element, type: string) {
   element.dispatchEvent(new win.Event(type, { bubbles: true }));
 }
 
+/** Reveal a replay target inside its iframe without scrolling the parent page. */
+function revealInsideFrame(element: HTMLElement) {
+  const doc = element.ownerDocument;
+  const win = doc.defaultView;
+  if (!win) return;
+
+  for (let parent = element.parentElement; parent && parent !== doc.documentElement; parent = parent.parentElement) {
+    const overflow = win.getComputedStyle(parent).overflowY;
+    if (!/auto|scroll/.test(overflow) || parent.scrollHeight <= parent.clientHeight) continue;
+    const target = element.getBoundingClientRect();
+    const bounds = parent.getBoundingClientRect();
+    parent.scrollTop += target.top + target.height / 2 - bounds.top - bounds.height / 2;
+  }
+
+  const scrolling = doc.scrollingElement;
+  if (scrolling && scrolling.scrollHeight > scrolling.clientHeight) {
+    const target = element.getBoundingClientRect();
+    scrolling.scrollTop += target.top + target.height / 2 - win.innerHeight / 2;
+  }
+}
+
 export async function typeInto(
   frame: HTMLIFrameElement,
   selector: string,
@@ -307,10 +328,10 @@ export async function typeInto(
   const win = frameWindow(frame);
   if (!doc || !win) throw new Error("Frame is not accessible");
 
-  element.scrollIntoView({ block: "center", behavior: "smooth" });
+  revealInsideFrame(element);
   await moveCursorTo(doc, element);
   focusRing(element, true);
-  (element as HTMLInputElement).focus();
+  (element as HTMLInputElement).focus({ preventScroll: true });
   setNativeValue(win, element, "");
 
   for (let index = 1; index <= value.length; index += 1) {
@@ -334,10 +355,10 @@ export async function selectOption(
   const win = frameWindow(frame);
   if (!doc || !win) throw new Error("Frame is not accessible");
 
-  element.scrollIntoView({ block: "center", behavior: "smooth" });
+  revealInsideFrame(element);
   await moveCursorTo(doc, element);
   focusRing(element, true);
-  element.focus();
+  element.focus({ preventScroll: true });
   await sleep(180);
 
   setNativeValue(win, element, value);
@@ -359,7 +380,7 @@ export async function setChecked(
   const win = frameWindow(frame);
   if (!doc || !win) throw new Error("Frame is not accessible");
 
-  element.scrollIntoView({ block: "center", behavior: "smooth" });
+  revealInsideFrame(element);
   await moveCursorTo(doc, element);
   focusRing(element, true);
 
@@ -381,7 +402,7 @@ export async function clickElement(
   const doc = getDocument(frame);
   if (!doc) throw new Error("Frame is not accessible");
 
-  element.scrollIntoView({ block: "center", behavior: "smooth" });
+  revealInsideFrame(element);
   await moveCursorTo(doc, element);
   focusRing(element, true);
   await pressCursor(doc);
@@ -410,7 +431,7 @@ export async function clickElementByText(
   if (!doc) throw new Error("Frame is not accessible");
   if (!element) throw new Error(`Could not find ${selector} containing "${text}"`);
 
-  element.scrollIntoView({ block: "center", behavior: "smooth" });
+  revealInsideFrame(element);
   await moveCursorTo(doc, element);
   focusRing(element, true);
   await pressCursor(doc);

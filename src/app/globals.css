@@ -513,15 +513,14 @@
 
 .story-scroll-hand {
   display: block;
-  font-size: 30px;
-  line-height: 1.2;
-  letter-spacing: 0;
+  color: #d4d4d8;
+  transform: rotate(180deg);
   animation: story-scroll-bounce 1.4s ease-in-out infinite;
 }
 
 @keyframes story-scroll-bounce {
-  0%, 100% { transform: translateY(0) rotate(-7deg); }
-  50% { transform: translateY(9px) rotate(7deg); }
+  0%, 100% { transform: translateY(0) rotate(180deg); }
+  50% { transform: translateY(9px) rotate(180deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

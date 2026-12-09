@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Pointer } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { FRAME_COUNT, MOBILE_FRAME_STEP, getFrameVariant, getPreloadedFrameUrl, getMobileFrameDecoder } from "@/components/storyFrames";
 
@@ -190,7 +191,7 @@ function StoryCopy({ progress, showScrollCue }) {
       </StoryScene>
       {showScrollCue && <div className="story-scroll-cue">
         <span>{t("home.story.scrollCue", "Scroll to explore")}</span>
-        <span className="story-scroll-hand" aria-hidden="true">👇</span>
+        <Pointer className="story-scroll-hand" size={36} strokeWidth={1.7} aria-hidden="true" />
       </div>}
     </div>
   );
@@ -212,7 +213,7 @@ function ReducedMotionStory({ showScrollCue }) {
       </div>
       {showScrollCue && <div className="story-scroll-cue">
         <span>{t("home.story.scrollCue", "Scroll to explore")}</span>
-        <span className="story-scroll-hand" aria-hidden="true">👇</span>
+        <Pointer className="story-scroll-hand" size={36} strokeWidth={1.7} aria-hidden="true" />
       </div>}
     </div>
   );
